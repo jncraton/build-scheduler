@@ -777,47 +777,6 @@ def draw_dag(dag):
 draw_dag(get_dag(tasks))
 ```
 
-```
----------------------------------------------------------------------------RuntimeError
-Traceback (most recent call last)File
-~/.cache/uv/archive-v0/s3u3jPEEOWmWxk1k/lib/python3.8/site-
-packages/jupyter_core/utils/__init__.py:154, in
-run_sync.<locals>.wrapped(*args, **kwargs)
-    153 try:
---> 154     asyncio.get_running_loop()
-    155 except RuntimeError:
-    156     # No loop running, run the loop for this thread.
-RuntimeError: no running event loop
-During handling of the above exception, another exception occurred:
-TypeError                                 Traceback (most recent call
-last)Cell In[1], line 44
-     41   labels = nx.get_edge_attributes(dag,'weight')
-     42   nx.draw_networkx_edge_labels(dag,pos,edge_labels=labels,
-font_size=12)
----> 44 draw_dag(get_dag(tasks))
-Cell In[1], line 40, in draw_dag(dag)
-     38 pos=nx.spectral_layout(dag)
-     39 plt.figure(1,figsize=(6,6))
----> 40 nx.draw(dag,pos, with_labels=True, node_size=60,font_size=12)
-     41 labels = nx.get_edge_attributes(dag,'weight')
-     42 nx.draw_networkx_edge_labels(dag,pos,edge_labels=labels,
-font_size=12)
-File ~/.cache/uv/archive-v0/s3u3jPEEOWmWxk1k/lib/python3.8/site-
-packages/networkx/drawing/nx_pylab.py:119, in draw(G, pos, ax, **kwds)
-    117 cf.set_facecolor('w')
-    118 if ax is None:
---> 119     if cf._axstack() is None:
-    120         ax = cf.add_axes((0, 0, 1, 1))
-    121     else:
-TypeError: '_AxesStack' object is not callable
-```
-
-```
-<Figure size 1200x1200 with 0 Axes>
-```
-
-
-
 This DAG gives us the data structure we need to begin reasoning about how much overall makespan duration depends on a particular task and optimize our scheduling accordingly.
 
 Note that each task type is included only once in the DAG. The path weights are used to track total time to complete a set of identical task. For example, if the current schedule includes building 12 Zealots from 2 Gateways, the DAG will include a Gateway node pointing to a Zealot node with a weight of `(12 Zealot / 2 Gateways) * Zealot build time`. This optimization makes it possible to reason easily about parallel tasks by path length through the graph.
@@ -1102,44 +1061,6 @@ And the simple DAG:
 draw_dag(get_dag(zealots))
 ```
 
-```
----------------------------------------------------------------------------RuntimeError
-Traceback (most recent call last)File
-~/.cache/uv/archive-v0/s3u3jPEEOWmWxk1k/lib/python3.8/site-
-packages/jupyter_core/utils/__init__.py:154, in
-run_sync.<locals>.wrapped(*args, **kwargs)
-    153 try:
---> 154     asyncio.get_running_loop()
-    155 except RuntimeError:
-    156     # No loop running, run the loop for this thread.
-RuntimeError: no running event loop
-During handling of the above exception, another exception occurred:
-TypeError                                 Traceback (most recent call
-last)Cell In[1], line 1
-----> 1 draw_dag(get_dag(zealots))
-Cell In[1], line 40, in draw_dag(dag)
-     38 pos=nx.spectral_layout(dag)
-     39 plt.figure(1,figsize=(6,6))
----> 40 nx.draw(dag,pos, with_labels=True, node_size=60,font_size=12)
-     41 labels = nx.get_edge_attributes(dag,'weight')
-     42 nx.draw_networkx_edge_labels(dag,pos,edge_labels=labels,
-font_size=12)
-File ~/.cache/uv/archive-v0/s3u3jPEEOWmWxk1k/lib/python3.8/site-
-packages/networkx/drawing/nx_pylab.py:119, in draw(G, pos, ax, **kwds)
-    117 cf.set_facecolor('w')
-    118 if ax is None:
---> 119     if cf._axstack() is None:
-    120         ax = cf.add_axes((0, 0, 1, 1))
-    121     else:
-TypeError: '_AxesStack' object is not callable
-```
-
-```
-<Figure size 1200x1200 with 0 Axes>
-```
-
-
-
 Our previous algorithm misses a key issue. While the gateway allows zealots to be built, it also creates a bottleneck. Right now, zealots are built individually over a long period of time. In Brood War, we have the option to invest in any number of gateways, so let's update our algorithm to handle explore that possibility.
 
 Let's try a test to see if we can shorten our path. Here's the current longest path:
@@ -1163,46 +1084,6 @@ two_gates = get_dag(zealots + [Gateway])
 draw_dag(two_gates)
 nx.dag_longest_path_length(two_gates)
 ```
-
-```
----------------------------------------------------------------------------RuntimeError
-Traceback (most recent call last)File
-~/.cache/uv/archive-v0/s3u3jPEEOWmWxk1k/lib/python3.8/site-
-packages/jupyter_core/utils/__init__.py:154, in
-run_sync.<locals>.wrapped(*args, **kwargs)
-    153 try:
---> 154     asyncio.get_running_loop()
-    155 except RuntimeError:
-    156     # No loop running, run the loop for this thread.
-RuntimeError: no running event loop
-During handling of the above exception, another exception occurred:
-TypeError                                 Traceback (most recent call
-last)Cell In[1], line 2
-      1 two_gates = get_dag(zealots + [Gateway])
-----> 2 draw_dag(two_gates)
-      3 nx.dag_longest_path_length(two_gates)
-Cell In[1], line 40, in draw_dag(dag)
-     38 pos=nx.spectral_layout(dag)
-     39 plt.figure(1,figsize=(6,6))
----> 40 nx.draw(dag,pos, with_labels=True, node_size=60,font_size=12)
-     41 labels = nx.get_edge_attributes(dag,'weight')
-     42 nx.draw_networkx_edge_labels(dag,pos,edge_labels=labels,
-font_size=12)
-File ~/.cache/uv/archive-v0/s3u3jPEEOWmWxk1k/lib/python3.8/site-
-packages/networkx/drawing/nx_pylab.py:119, in draw(G, pos, ax, **kwds)
-    117 cf.set_facecolor('w')
-    118 if ax is None:
---> 119     if cf._axstack() is None:
-    120         ax = cf.add_axes((0, 0, 1, 1))
-    121     else:
-TypeError: '_AxesStack' object is not callable
-```
-
-```
-<Figure size 1200x1200 with 0 Axes>
-```
-
-
 
 This is almost twice as fast. Let's see if we can create an algorithm to automatically parallelize these hot paths in a scheduler.
 
