@@ -1,9 +1,5 @@
 # StarCraft Build Order Scheduling
 
-[![Build Status](https://travis-ci.org/jncraton/build-scheduler.svg?branch=master)](https://travis-ci.org/jncraton/build-scheduler) 
-[![GitHub last commit](https://img.shields.io/github/last-commit/jncraton/build-scheduler.svg)](https://github.com/jncraton/build-scheduler)
-![Codacy grade](https://img.shields.io/codacy/grade/c6b117c2fbdb499e91286969e2cbd137.svg)
-
 Scheduling algorithms are important in many areas of Computer Science including CPU design, compiler design[1], and process scheduling. I will explore the task of applying scheduling to optimizing the ordering of dependent production tasks in the game StarCraft: Brood War.
 
 This sort of planning problem has high computational complexity when searching for an optimal solution.[17] depending on how the problem is framed, a basic planning problem may have PSPACE-complete complexity, and the details of StarCraft make this problem even more complex. I will explore several heuristics to make this problem more tractable for practical and even real time applications.
