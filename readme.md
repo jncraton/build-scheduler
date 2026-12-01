@@ -9,7 +9,7 @@ StarCraft Overview
 
 StarCraft is a real-time strategy (RTS) game where players compete to build an economy and military with the goal of eliminating one another. A build order in StarCraft represents the order in which a player builds workers, units, and production structures in order to achieve certain goals as quickly as possible. This video provides a simple example of one basic build order:
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/w_SKXc22Pmg?rel=0&amp;showinfo=0&amp;start=23" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+<https://www.youtube-nocookie.com/embed/w_SKXc22Pmg?rel=0&amp;showinfo=0&amp;start=23>
 
 Let's define some StarCraft units. We'll borrow the conventions of three type of preconditions (required, borrowed and consumed).[16]
 
