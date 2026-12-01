@@ -1,6 +1,7 @@
-pweave
+Pweave==0.30.2
+Markdown==2.6.11
 matplotlib
 seaborn
-networkx
+networkx==2.1
 scipy
-pygraphviz
+pygraphviz==1.9
